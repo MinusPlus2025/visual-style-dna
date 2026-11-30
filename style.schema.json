@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual Style DNA",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["整体", "调色板", "光影与大气", "构图与镜头", "材质与几何", "排版", "复现要点"],
+  "properties": {
+    "整体": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["分类", "渲染技术", "运动或视角"],
+      "properties": {
+        "分类": { "enum": ["写实", "3D", "矢量", "编辑", "界面", "混合"] },
+        "渲染技术": { "type": ["string", "null"] },
+        "运动或视角": { "type": ["string", "null"] }
+      }
+    },
+    "调色板": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["明暗基调", "温度", "主色", "背景色", "强调色", "饱和度", "应避开的色相"],
+      "properties": {
+        "明暗基调": { "enum": ["明", "暗", "高对比", "低对比"] },
+        "温度": { "enum": ["冷", "中性", "暖"] },
+        "主色": { "$ref": "#/$defs/hex" },
+        "背景色": { "$ref": "#/$defs/hex" },
+        "强调色": { "$ref": "#/$defs/hex" },
+        "饱和度": { "enum": ["静谧", "平衡", "鲜艳"] },
+        "应避开的色相": { "type": ["string", "null"] }
+      }
+    },
+    "光影与大气": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["主光方向", "阴影", "高光与泛光", "纹理与颗粒"],
+      "properties": {
+        "主光方向": { "type": ["string", "null"] },
+        "阴影": { "type": ["string", "null"] },
+        "高光与泛光": { "type": ["string", "null"] },
+        "纹理与颗粒": { "type": ["string", "null"] }
+      }
+    },
+    "构图与镜头": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["画幅比例", "布局语法", "景别与焦距", "景深与焦点控制", "负空间"],
+      "properties": {
+        "画幅比例": { "type": ["string", "null"] },
+        "布局语法": { "type": ["string", "null"] },
+        "景别与焦距": { "type": ["string", "null"] },
+        "景深与焦点控制": { "type": ["string", "null"] },
+        "负空间": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["占比", "分布", "边距感"],
+          "properties": {
+            "占比": { "type": ["string", "null"] },
+            "分布": { "type": ["string", "null"] },
+            "边距感": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "材质与几何": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["表面", "形状与边缘", "比例与尺度", "图标与线条风格", "图案"],
+      "properties": {
+        "表面": { "type": ["string", "null"] },
+        "形状与边缘": { "type": ["string", "null"] },
+        "比例与尺度": { "type": ["string", "null"] },
+        "图标与线条风格": { "type": ["string", "null"] },
+        "图案": { "type": ["string", "null"] }
+      }
+    },
+    "排版": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["主字体风格", "次级字体与数量", "字重与比例", "文本处理"],
+      "properties": {
+        "主字体风格": { "type": ["string", "null"] },
+        "次级字体与数量": { "type": ["string", "null"] },
+        "字重与比例": { "type": ["string", "null"] },
+        "文本处理": { "type": ["string", "null"] }
+      }
+    },
+    "复现要点": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["必须保留", "避免", "风格提示词种子"],
+      "properties": {
+        "必须保留": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "避免": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "风格提示词种子": { "type": "string", "minLength": 1, "maxLength": 400 }
+      }
+    }
+  },
+  "$defs": {
+    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+  }
+}
